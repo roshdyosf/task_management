@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tasks', function (Blueprint $table) {
+
             $table->id();
+            $table->string('name', 255);
+            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('priority')->index();
             $table->timestamps();
         });
     }
